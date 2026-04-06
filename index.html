@@ -1,0 +1,742 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="light">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Tech Atlas — Complete Guide</title>
+<Link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>>
+<link href="https://fonts.googleapis.com/css?family=Inter:wght@300;400;500;600;700:8006family=JetBrains+Rono:wght@400;500;600&display=swap" rel="stylesheet">
+<script src="https://cdn.jsdelivr.net/npm/marked/marked.min.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/highlight.js/11.9.0/highlight.min.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/highlight.js/11.9.0/languages/python.min.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/highlight.js/11.9.0/languages/java.min.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/highlight.js/11.9.0/languages/javascript.min.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/highlight.js/11.9.0/languages/bash.min.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/highlight.js/11.9.0/languages/json.min.js"></script> 
+<script src="https://cdnjs.cloudflare.com/ajax/libs/highlight.js/11.9.0/languages/yaml.min.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/highlight.js/11.9.0/languages/xml.min.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/highlight.js/11.9.0/languages/sql.min.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/highlight.js/11.9.0/languages/properties.min.js"></script>
+<link rel="stylesheet" href="styles.css">
+</head
+<body>
+    <svg style="position:absolute;width:0;height:0" aria-hidden="true">
+      <filter id="water-droplets">
+        <feTurbulence type="fractalNoise" baseFrequency="0.015 0.02" numOctaves="3" seed="2" result="noise"/>
+        <feDisplacementMap in="SourceGraphic" in2="noise" scale="18" xChannelSelector="R" yChannelSelector="G"/>
+      </filter>
+    </svg>
+    <div id="progress-bar" style="width: 0%"></div>
+
+    <header class="header">
+        <div class="header-left">
+            <button class="menu-toggle" id="menu-toggle" aria-label="Toggle menu">
+                <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="2" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" d="M3.75 6.75h16.5M3.75 12h16.5m-16.5 5.25h16.5"/></svg>
+            </button>
+            <a class="logo" href="#" id="logo-link">
+                <div class="logo-icon">TA</div>
+                <div class="logo-text">Tech <span>Atlas</span></div>
+            </a>
+            <button class="sidebar-toggle" id="sidebar-toggle" aria-label="Toggle sidebar">
+                <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="2" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" d="M3.75 6.75h16.5M3.75 12h16.5m-16.5 5.25h16.5"/></svg>
+            </button>
+        </div>
+        <div class="header-center">
+            <div class="search-wrapper">
+                <div class="search-icon"><svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="2" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" d="m21 21-5.197-5.197m0 0A7.5 7.5 0 1 0 5.196 5.196a7.5 7.5 0 0 0 10.607 10.607Z"/></svg></div>
+                <input type="text" class="search-input" id="search-input" placeholder="Search across all topics…" autocomplete="off">
+                <div class="search-results" id="search-results"></div>
+            </div>
+        </div>
+        <div class="header-right">
+            <div class="theme-toggle" id="theme-toggle" role="button" aria-label="Toggle theme" tabindex="0">
+                <div class="theme-toggle-thumb">
+                    <svg class="sun-icon" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="2" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" d="M12 3v2.25m6.364.386-1.591 1.591M21 12h-2.25m-.386 6.364-1.591-1.591M12 18.75V21m-4.773-4.227-1.591 1.591M5.25 12H3m4.227-4.773L5.636 5.636M15.75 12a3.75 3.75 0 1 1-7.5 0 3.75 3.75 0 0 1 7.5 0Z"/></svg>
+                    <svg class="moon-icon" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="2" stroke="currentColor" style="display:none"><path stroke-linecap="round" stroke-linejoin="round" d="M21.752 15.002A9.72 9.72 0 0 1 18 15.75c-5.385 0-9.75-4.365-9.75-9.75 0-1.33.266-2.597.748-3.752A9.753 9.753 0 0 0 3 11.25C3 16.635 7.365 21 12.75 21a9.753 9.753 0 0 0 9.002-5.998Z"/></svg>
+                </div>
+            </div>
+        </div>
+    </header>
+
+    <div class="sidebar-overlay" id="sidebar-overlay"></div>
+
+    <aside class="sidebar" id="sidebar">
+        <div class="search-mobile">
+            <div class="search-wrapper">
+                <div class="search-icon"><svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="2" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" d="m21 21-5.197-5.197m0 0A7.5 7.5 0 1 0 5.196 5.196a7.5 7.5 0 0 0 10.607 10.607Z"/></svg></div>
+                <input type="text" class="search-input" id="search-input-mobile" placeholder="Search topics…" autocomplete="off">
+            </div>
+        </div>
+        <nav id="sidebar-nav"></nav>
+    </aside>
+
+    <aside class="chapter-toc" id="chapter-toc">
+        <div class="chapter-toc-header">On this page</div>
+        <nav class="chapter-toc-nav" id="chapter-toc-nav"></nav>
+    </aside>
+
+    <main class="guide-main" id="main-content">
+        <div class="content-wrapper" id="content-area"></div>
+    </main>
+
+    <button class="back-to-top" id="back-to-top" aria-label="Back to top">
+        <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="2.5" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" d="m4.5 15.75 7.5-7.5 7.5 7.5"/></svg>
+    </button>
+
+    <script src="content.js"></script>
+    <script>
+(function () {
+  'use strict';
+
+  var THEME_KEY = 'tech-atlas-theme';
+  var DEFAULT_LANG = 'plaintext';
+  var GUIDE_TITLE = 'Tech Atlas';
+  var GUIDE_ICON = '\uD83D\uDCDA';
+
+  var DOMAINS = [
+    { prefix: 'sd-',     label: 'System Design',    icon: '\uD83C\uDFDB\uFE0F', desc: 'System design fundamentals, building blocks, scalability, reliability, and case studies.' },
+    { prefix: 'ms-',     label: 'Microservices',     icon: '\uD83D\uDD17',        desc: 'Architecture patterns, communication, data management, resilience, and deployment.' },
+    { prefix: 'mq-',     label: 'Message Queues',    icon: '\uD83D\uDCEC',        desc: 'Messaging patterns, reliability, Kafka, RabbitMQ, event-driven architecture.' },
+    { prefix: 'spring-', label: 'Spring Framework',  icon: '\uD83C\uDF31',        desc: 'Spring Core, Spring Boot, AOP, JDBC, Hibernate, and MVC.' }
+  ];
+
+  var state = { activeSection: null, activeChapter: null, flatChapters: [], activeDomainFilter: null };
+  var dom = {};
+  var tocScrollHandler = null;
+  var searchTimer = null;
+
+  function readingTime(text) {
+    var words = text.replace(/[#*`\[\]()|\->\~\_\!\^]/g, ' ').trim().split(/\s+/).filter(function (w) { return w.length > 0; });
+    return Math.max(1, Math.ceil(words.length / 100)) + ' min';
+  }
+
+  function getDomain(sectionId) {
+    for (var i = 0; i < DOMAINS.length; i++) {
+      if (sectionId.indexOf(DOMAINS[i].prefix) === 0) return DOMAINS[i];
+    }
+    return null;
+  }
+
+  function initTheme() {
+    var saved = localStorage.getItem(THEME_KEY);
+    var prefersDark = window.matchMedia && window.matchMedia('(prefers-color-scheme: dark)').matches;
+    applyTheme(saved || (prefersDark ? 'dark' : 'light'));
+  }
+
+  function applyTheme(theme) {
+    document.documentElement.setAttribute('data-theme', theme);
+    localStorage.setItem(THEME_KEY, theme);
+    var sun  = dom.themeToggle && dom.themeToggle.querySelector('.sun-icon');
+    var moon = dom.themeToggle && dom.themeToggle.querySelector('.moon-icon');
+    if (sun && moon) {
+      sun.style.display  = theme === 'light' ? 'block' : 'none';
+      moon.style.display = theme === 'dark'  ? 'block' : 'none';
+    }
+  }
+
+  function toggleTheme() {
+    var cur = document.documentElement.getAttribute('data-theme');
+    applyTheme(cur === 'dark' ? 'light' : 'dark');
+  }
+
+  function openSidebar()  { dom.sidebar.classList.add('open'); dom.overlay.classList.add('active'); document.body.style.overflow = 'hidden'; }
+  function closeSidebar() { dom.sidebar.classList.remove('open'); dom.overlay.classList.remove('active'); document.body.style.overflow = ''; }
+
+  function updateSearchPlaceholder() {
+    var text = 'Search across all topics…';
+    if (state.activeDomainFilter) {
+      for (var i = 0; i < DOMAINS.length; i++) {
+        if (DOMAINS[i].prefix === state.activeDomainFilter) { text = 'Search in ' + DOMAINS[i].label + '…'; break; }
+      }
+    }
+    if (dom.searchInput) dom.searchInput.placeholder = text;
+    if (dom.searchInputMobile) dom.searchInputMobile.placeholder = text;
+  }
+
+  function getFilteredContent() {
+    if (!state.activeDomainFilter) return CONTENT;
+    return CONTENT.filter(function (s) { return s.id.indexOf(state.activeDomainFilter) === 0; });
+  }
+
+  function buildNavigation() {
+    dom.sidebarNav.innerHTML = '';
+    state.flatChapters = [];
+    var filtered = getFilteredContent();
+
+    filtered.forEach(function (section) {
+      var sectionEl = document.createElement('div');
+      sectionEl.className = 'sidebar-section';
+
+      var headerEl = document.createElement('div');
+      headerEl.className = 'sidebar-section-header';
+      var domain = getDomain(section.id);
+      var domainLabel = domain ? '<span style="font-size:11px;opacity:0.6;margin-left:auto;text-transform:none;letter-spacing:0;">' + domain.label + '</span>' : '';
+      headerEl.innerHTML =
+        '<svg class="chevron" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5">' +
+          '<path stroke-linecap="round" stroke-linejoin="round" d="m8.25 4.5 7.5 7.5-7.5 7.5"/>' +
+        '</svg>' +
+        '<span class="section-icon">' + section.icon + '</span>' +
+        '<span>' + section.title + '</span>' + domainLabel;
+
+      var itemsContainer = document.createElement('div');
+      itemsContainer.className = 'sidebar-section-items';
+
+      var lastParent = null;
+      section.chapters.forEach(function (ch) {
+        if (ch.parent && ch.parent !== lastParent) {
+          var gh = document.createElement('div');
+          gh.className = 'nav-group-header';
+          gh.textContent = ch.parent;
+          itemsContainer.appendChild(gh);
+          lastParent = ch.parent;
+        }
+        state.flatChapters.push({ sectionId: section.id, chapter: ch });
+        itemsContainer.appendChild(createNavItem(section.id, ch));
+      });
+
+      headerEl.addEventListener('click', function () {
+        headerEl.classList.toggle('expanded');
+        itemsContainer.classList.toggle('expanded');
+      });
+
+      sectionEl.appendChild(headerEl);
+      sectionEl.appendChild(itemsContainer);
+      dom.sidebarNav.appendChild(sectionEl);
+    });
+  }
+
+  function createNavItem(sectionId, ch) {
+    var el = document.createElement('div');
+    el.className = 'nav-item';
+    el.setAttribute('data-section', sectionId);
+    el.setAttribute('data-chapter', ch.id);
+    el.innerHTML =
+      '<span class="nav-item-dot"></span>' +
+      '<span class="nav-item-title">' + ch.title + '</span>' +
+      '<span class="nav-item-time">' + readingTime(ch.content) + '</span>';
+    el.addEventListener('click', function () { loadChapter(sectionId, ch.id); closeSidebar(); });
+    return el;
+  }
+
+  function setActiveNav(sectionId, chapterId) {
+    dom.sidebarNav.querySelectorAll('.nav-item').forEach(function (n) { n.classList.remove('active'); });
+    var target = dom.sidebarNav.querySelector('.nav-item[data-section="' + sectionId + '"][data-chapter="' + chapterId + '"]');
+    if (target) {
+      target.classList.add('active');
+      target.scrollIntoView({ block: 'nearest', behavior: 'smooth' });
+      var sec = target.closest('.sidebar-section');
+      if (sec) {
+        var h = sec.querySelector('.sidebar-section-header');
+        var items = sec.querySelector('.sidebar-section-items');
+        if (h && !h.classList.contains('expanded')) h.classList.add('expanded');
+        if (items && !items.classList.contains('expanded')) items.classList.add('expanded');
+      }
+    }
+  }
+
+  function configureMarked() { marked.setOptions({ gfm: true, breaks: false }); }
+
+  function highlightCode() {
+    dom.contentArea.querySelectorAll('pre code').forEach(function (block) {
+      var hasLang = false;
+      block.classList.forEach(function (c) { if (c.indexOf('language-') === 0) hasLang = true; });
+      if (!hasLang) block.classList.add('language-' + DEFAULT_LANG);
+      hljs.highlightElement(block);
+    });
+  }
+
+  function wrapSubSections() {
+    var md = dom.contentArea.querySelector('.md-content');
+    if (!md) return;
+    var children = Array.from(md.children);
+    for (var i = 0; i < children.length - 1; i++) {
+      var p = children[i], next = children[i + 1];
+      if (p.tagName !== 'P') continue;
+      var strong = p.querySelector('strong');
+      if (!strong || !strong.textContent.endsWith(':')) continue;
+      if (!next || (next.tagName !== 'UL' && next.tagName !== 'OL')) continue;
+      var wrapper = document.createElement('div');
+      wrapper.className = 'sub-section';
+      var label = document.createElement('div');
+      label.className = 'sub-section-label';
+      label.textContent = strong.textContent;
+      wrapper.appendChild(label);
+      var rest = p.textContent.replace(strong.textContent, '').trim();
+      if (rest) {
+        var desc = document.createElement('div');
+        desc.className = 'sub-section-desc';
+        desc.textContent = rest;
+        wrapper.appendChild(desc);
+      }
+      p.parentNode.insertBefore(wrapper, p);
+      wrapper.appendChild(next);
+      p.remove();
+      children = Array.from(md.children);
+      i--;
+    }
+  }
+
+  function enhanceContent() {
+    var md = dom.contentArea.querySelector('.md-content');
+    if (!md) return;
+    md.innerHTML = md.innerHTML
+      .replace(/\(Recommended\)/g, '<span class="keyword-badge recommended">Recommended</span>')
+      .replace(/\(Default\)/g, '<span class="keyword-badge default-badge">Default</span>');
+    md.querySelectorAll('p').forEach(function (p) {
+      var s = p.querySelector('strong');
+      if (!s) return;
+      var st = s.textContent || '';
+      if (!st.endsWith(':')) return;
+      var next = p.nextElementSibling;
+      if (next && (next.tagName === 'UL' || next.tagName === 'OL' || next.classList.contains('sub-section'))) return;
+      var full = p.textContent || '';
+      var desc = full.replace(st, '').trim();
+      if (!desc) return;
+      var block = document.createElement('div');
+      block.className = 'definition-block';
+      block.innerHTML = '<div class="def-term">' + st.replace(/:$/, '') + '</div><div class="def-desc">' + desc + '</div>';
+      p.parentNode.replaceChild(block, p);
+    });
+  }
+
+  function wrapImageSkeletons() {
+    dom.contentArea.querySelectorAll('.md-content img').forEach(function (img) {
+      if (img.parentNode.classList.contains('img-skeleton-wrap')) return;
+
+      var wrap = document.createElement('div');
+      wrap.className = 'img-skeleton-wrap';
+
+      var skeleton = document.createElement('div');
+      skeleton.className = 'img-skeleton';
+      skeleton.innerHTML =
+        '<div class="img-skeleton-icon">' +
+          '<svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="1.5" stroke="currentColor">' +
+            '<path stroke-linecap="round" stroke-linejoin="round" d="m2.25 15.75 5.159-5.159a2.25 2.25 0 0 1 3.182 0l5.159 5.159m-1.5-1.5 1.409-1.409a2.25 2.25 0 0 1 3.182 0l2.909 2.909M3.75 21h16.5A2.25 2.25 0 0 0 22.5 18.75V5.25A2.25 2.25 0 0 0 20.25 3H3.75A2.25 2.25 0 0 0 1.5 5.25v13.5A2.25 2.25 0 0 0 3.75 21Z"/>' +
+          '</svg>' +
+        '</div>';
+
+      img.parentNode.insertBefore(wrap, img);
+      wrap.appendChild(skeleton);
+      wrap.appendChild(img);
+
+      img.addEventListener('load', function () {
+        img.classList.add('loaded');
+        skeleton.classList.add('hidden');
+        wrap.style.minHeight = '';
+      });
+
+      img.addEventListener('error', function () {
+        wrap.classList.add('error');
+        skeleton.innerHTML =
+          '<div class="img-skeleton-icon">' +
+            '<svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="1.5" stroke="currentColor">' +
+              '<path stroke-linecap="round" stroke-linejoin="round" d="m2.25 15.75 5.159-5.159a2.25 2.25 0 0 1 3.182 0l5.159 5.159m-1.5-1.5 1.409-1.409a2.25 2.25 0 0 1 3.182 0l2.909 2.909M3.75 21h16.5A2.25 2.25 0 0 0 22.5 18.75V5.25A2.25 2.25 0 0 0 20.25 3H3.75A2.25 2.25 0 0 0 1.5 5.25v13.5A2.25 2.25 0 0 0 3.75 21Z"/>' +
+            '</svg>' +
+          '</div>' +
+          '<div class="img-error-text">Diagram failed to load</div>';
+      });
+
+      if (img.complete && img.naturalWidth > 0) {
+        img.classList.add('loaded');
+        skeleton.classList.add('hidden');
+        wrap.style.minHeight = '';
+      }
+    });
+  }
+
+  function addCodeHeaders() {
+    dom.contentArea.querySelectorAll('.md-content pre').forEach(function (pre) {
+      if (pre.parentNode.classList.contains('code-block-wrapper')) return;
+      var code = pre.querySelector('code');
+      if (!code) return;
+      var lang = 'code';
+      code.classList.forEach(function (c) { if (c.indexOf('language-') === 0) lang = c.replace('language-', ''); });
+      var display = lang.charAt(0).toUpperCase() + lang.slice(1);
+      display = display.replace('Plaintext', 'Text').replace('Js', 'JavaScript').replace('Ts', 'TypeScript');
+      var wrapper = document.createElement('div');
+      wrapper.className = 'code-block-wrapper';
+      wrapper.style.position = 'relative';
+      var header = document.createElement('div');
+      header.className = 'code-header';
+      header.innerHTML =
+        '<span>' + display + '</span>' +
+        '<button class="copy-btn">' +
+          '<svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="2" stroke="currentColor">' +
+            '<path stroke-linecap="round" stroke-linejoin="round" d="M15.666 3.888A2.25 2.25 0 0 0 13.5 2.25h-3c-1.03 0-1.9.693-2.166 1.638m7.332 0c.055.194.084.4.084.612v0a.75.75 0 0 1-.75.75H9.75a.75.75 0 0 1-.75-.75v0c0-.212.03-.418.084-.612m7.332 0c.646.049 1.288.11 1.927.184 1.1.128 1.907 1.077 1.907 2.185V19.5a2.25 2.25 0 0 1-2.25 2.25H6.75A2.25 2.25 0 0 1 4.5 19.5V6.257c0-1.108.806-2.057 1.907-2.185a48.208 48.208 0 0 1 1.927-.184"/>' +
+          '</svg> Copy' +
+        '</button>';
+      header.querySelector('.copy-btn').addEventListener('click', function () {
+        var btn = this;
+        navigator.clipboard.writeText(code.textContent).then(function () {
+          btn.classList.add('copied');
+          btn.innerHTML = '<svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="2" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" d="m4.5 12.75 6 6 9-13.5"/></svg> Copied!';
+          setTimeout(function () {
+            btn.classList.remove('copied');
+            btn.innerHTML = '<svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="2" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" d="M15.666 3.888A2.25 2.25 0 0 0 13.5 2.25h-3c-1.03 0-1.9.693-2.166 1.638m7.332 0c.055.194.084.4.084.612v0a.75.75 0 0 1-.75.75H9.75a.75.75 0 0 1-.75-.75v0c0-.212.03-.418.084-.612m7.332 0c.646.049 1.288.11 1.927.184 1.1.128 1.907 1.077 1.907 2.185V19.5a2.25 2.25 0 0 1-2.25 2.25H6.75A2.25 2.25 0 0 1 4.5 19.5V6.257c0-1.108.806-2.057 1.907-2.185a48.208 48.208 0 0 1 1.927-.184"/></svg> Copy';
+          }, 2000);
+        });
+      });
+      pre.parentNode.insertBefore(wrapper, pre);
+      wrapper.appendChild(header);
+      wrapper.appendChild(pre);
+    });
+  }
+
+  function loadChapter(sectionId, chapterId) {
+    var section = CONTENT.find(function (s) { return s.id === sectionId; });
+    if (!section) return;
+    var chapter = section.chapters.find(function (c) { return c.id === chapterId; });
+    if (!chapter) return;
+
+    state.activeSection = sectionId;
+    state.activeChapter = chapterId;
+
+    dom.sidebar.classList.remove('hidden');
+    dom.guideMain.classList.remove('full-width');
+    dom.sidebarToggle.classList.add('visible');
+
+    var domain = getDomain(sectionId);
+    var domainBadge = domain ? '<span style="display:inline-block;padding:2px 10px;border-radius:12px;font-size:11px;font-weight:700;background:var(--accent-light);color:var(--accent);margin-right:8px;">' + domain.icon + ' ' + domain.label + '</span>' : '';
+    var time = readingTime(chapter.content);
+    var html = marked.parse(chapter.content);
+    dom.contentArea.innerHTML =
+      '<div class="reading-time-badge">' + domainBadge +
+        '<svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"/><polyline points="12 6 12 12 16 14"/></svg> ' +
+        time + ' read' +
+      '</div>' +
+      '<div class="md-content">' + html + '</div>';
+
+    highlightCode();
+    wrapSubSections();
+    enhanceContent();
+    addCodeHeaders();
+    wrapImageSkeletons();
+    addChapterNav(sectionId, chapterId);
+    buildChapterToc();
+    observeContent();
+    setActiveNav(sectionId, chapterId);
+    window.scrollTo({ top: 0, behavior: 'smooth' });
+
+    var url = new URL(window.location);
+    url.hash = sectionId + '/' + chapterId;
+    history.pushState(null, '', url);
+  }
+
+  function buildChapterToc() {
+    var md = dom.contentArea.querySelector('.md-content');
+    dom.chapterTocNav.innerHTML = '';
+    if (!md) { dom.chapterToc.classList.remove('visible'); return; }
+    var headings = md.querySelectorAll('h2, h3, h4, h5');
+    if (headings.length < 3) { dom.chapterToc.classList.remove('visible'); removeTocScroll(); return; }
+    headings.forEach(function (h, i) {
+      var id = 'toc-' + i;
+      h.id = id;
+      var link = document.createElement('a');
+      link.className = 'toc-link';
+      link.textContent = h.textContent;
+      link.dataset.target = id;
+      link.dataset.level = h.tagName[1];
+      link.addEventListener('click', function () {
+        var t = document.getElementById(id);
+        if (t) window.scrollTo({ top: t.getBoundingClientRect().top + window.scrollY - 80, behavior: 'smooth' });
+      });
+      dom.chapterTocNav.appendChild(link);
+    });
+    dom.chapterToc.classList.add('visible');
+    removeTocScroll();
+    tocScrollHandler = function () { updateTocActive(headings); };
+    window.addEventListener('scroll', tocScrollHandler, { passive: true });
+    updateTocActive(headings);
+  }
+
+  function updateTocActive(headings) {
+    var activeId = null;
+    headings.forEach(function (h) { if (h.getBoundingClientRect().top <= 100) activeId = h.id; });
+    dom.chapterTocNav.querySelectorAll('.toc-link').forEach(function (l) {
+      l.classList.toggle('active', l.dataset.target === activeId);
+    });
+  }
+
+  function removeTocScroll() {
+    if (tocScrollHandler) { window.removeEventListener('scroll', tocScrollHandler); tocScrollHandler = null; }
+  }
+
+  function addChapterNav(sectionId, chapterId) {
+    var idx = state.flatChapters.findIndex(function (fc) { return fc.sectionId === sectionId && fc.chapter.id === chapterId; });
+    if (idx === -1) return;
+    var prev = idx > 0 ? state.flatChapters[idx - 1] : null;
+    var next = idx < state.flatChapters.length - 1 ? state.flatChapters[idx + 1] : null;
+    if (!prev && !next) return;
+    var nav = document.createElement('div');
+    nav.className = 'chapter-nav';
+    if (prev) {
+      var pb = document.createElement('button');
+      pb.className = 'chapter-nav-btn prev';
+      pb.innerHTML =
+        '<svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="2" stroke="currentColor" width="16" height="16"><path stroke-linecap="round" stroke-linejoin="round" d="M15.75 19.5 8.25 12l7.5-7.5"/></svg>' +
+        '<div><span class="chapter-nav-label">Previous</span><span class="chapter-nav-title">' + prev.chapter.title + '</span></div>';
+      pb.addEventListener('click', function () { loadChapter(prev.sectionId, prev.chapter.id); });
+      nav.appendChild(pb);
+    } else { var sp = document.createElement('div'); sp.style.flex = '1 1 0'; nav.appendChild(sp); }
+    if (next) {
+      var nb = document.createElement('button');
+      nb.className = 'chapter-nav-btn next';
+      nb.innerHTML =
+        '<div><span class="chapter-nav-label">Next</span><span class="chapter-nav-title">' + next.chapter.title + '</span></div>' +
+        '<svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="2" stroke="currentColor" width="16" height="16"><path stroke-linecap="round" stroke-linejoin="round" d="m8.25 4.5 7.5 7.5-7.5 7.5"/></svg>';
+      nb.addEventListener('click', function () { loadChapter(next.sectionId, next.chapter.id); });
+      nav.appendChild(nb);
+    }
+    dom.contentArea.appendChild(nav);
+  }
+
+  function showWelcome() {
+    state.activeSection = null;
+    state.activeChapter = null;
+    state.activeDomainFilter = null;
+    updateSearchPlaceholder();
+    dom.sidebarNav.querySelectorAll('.nav-item').forEach(function (n) { n.classList.remove('active'); });
+    dom.chapterToc.classList.remove('visible');
+    dom.sidebar.classList.add('hidden');
+    dom.guideMain.classList.add('full-width');
+    dom.sidebarToggle.classList.remove('visible');
+    removeTocScroll();
+    buildNavigation();
+
+    var total = 0;
+    CONTENT.forEach(function (s) { total += s.chapters.length; });
+
+    var domainCards = DOMAINS.map(function (d) {
+      var secs = CONTENT.filter(function (s) { return s.id.indexOf(d.prefix) === 0; });
+      var chCount = 0;
+      secs.forEach(function (s) { chCount += s.chapters.length; });
+      return '<div class="welcome-domain" data-domain="' + d.prefix + '">' +
+        '<div class="welcome-domain-icon">' + d.icon + '</div>' +
+        '<h3>' + d.label + '</h3>' +
+        '<p>' + d.desc + '</p>' +
+        '<div class="welcome-domain-meta">' +
+          '<span class="welcome-domain-count">' + secs.length + ' section' + (secs.length !== 1 ? 's' : '') + '</span>' +
+        '</div>' +
+      '</div>';
+    }).join('');
+
+    dom.contentArea.innerHTML =
+      '<div class="welcome">' +
+        '<div class="welcome-icon">' + GUIDE_ICON + '</div>' +
+        '<h1>' + GUIDE_TITLE + '</h1>' +
+        '<p>Your complete reference across <strong>4 domains</strong> and <strong>' + CONTENT.length + ' sections</strong> of software engineering knowledge.</p>' +
+        '<div class="welcome-stats">' +
+          '<div class="welcome-stat"><div class="welcome-stat-value">4</div><div class="welcome-stat-label">Domains</div></div>' +
+          '<div class="welcome-stat"><div class="welcome-stat-value">' + CONTENT.length + '</div><div class="welcome-stat-label">Sections</div></div>' +
+        '</div>' +
+        '<div class="welcome-domain-label">Choose a Domain</div>' +
+        '<div class="welcome-domains">' + domainCards + '</div>' +
+      '</div>';
+
+    dom.contentArea.querySelectorAll('.welcome-domain').forEach(function (card) {
+      card.addEventListener('click', function () {
+        var prefix = card.dataset.domain;
+        state.activeDomainFilter = prefix;
+        updateSearchPlaceholder();
+        buildNavigation();
+        var firstSec = CONTENT.find(function (s) { return s.id.indexOf(prefix) === 0; });
+        if (firstSec && firstSec.chapters.length) {
+          dom.sidebar.classList.remove('hidden');
+          dom.guideMain.classList.remove('full-width');
+          dom.sidebarToggle.classList.add('visible');
+          var hdr = dom.sidebarNav.querySelector('.sidebar-section-header');
+          if (hdr) { hdr.classList.add('expanded'); hdr.nextElementSibling.classList.add('expanded'); }
+          loadChapter(firstSec.id, firstSec.chapters[0].id);
+        }
+      });
+    });
+
+    history.pushState(null, '', window.location.pathname);
+  }
+
+  function highlightTerms(text, terms) {
+    if (!terms.length) return text;
+    var escaped = terms.map(function (t) { return t.replace(/[.*+?^${}()|[\]\\]/g, '\\$&'); });
+    var re = new RegExp('(' + escaped.join('|') + ')', 'gi');
+    return text.replace(re, '<span class="search-highlight">$1</span>');
+  }
+
+  function findMatchContext(content, terms, contextLen) {
+    var strip = content.replace(/[#*`\[\]()|\->\~\_\!\^]/g, ' ').replace(/\s+/g, ' ').trim();
+    var lower = strip.toLowerCase();
+    var bestIdx = -1;
+    var bestScore = 0;
+    for (var i = 0; i < terms.length; i++) {
+      var idx = lower.indexOf(terms[i]);
+      if (idx !== -1 && (bestIdx === -1 || idx < bestIdx)) {
+        bestIdx = idx;
+      }
+    }
+    if (bestIdx === -1) return strip.substring(0, contextLen);
+    var start = Math.max(0, bestIdx - 30);
+    var end = Math.min(strip.length, start + contextLen);
+    var snippet = strip.substring(start, end);
+    return (start > 0 ? '\u2026' : '') + snippet + (end < strip.length ? '\u2026' : '');
+  }
+
+  function syncSearchBlur(show) {
+    dom.guideMain.classList.toggle('search-blur', show);
+  }
+
+  function handleSearch(query) {
+    query = (query || '').trim();
+    if (query.length < 2) { dom.searchResults.classList.remove('active'); dom.searchResults.innerHTML = ''; syncSearchBlur(false); return; }
+    var terms = query.toLowerCase().split(/\s+/).filter(function (t) { return t.length > 0; });
+    var matches = [];
+    var searchScope = state.activeDomainFilter
+      ? CONTENT.filter(function (s) { return s.id.indexOf(state.activeDomainFilter) === 0; })
+      : CONTENT;
+    searchScope.forEach(function (section) {
+      section.chapters.forEach(function (ch) {
+        var titleLower = ch.title.toLowerCase();
+        var contentLower = ch.content.toLowerCase();
+        var titleHits = 0;
+        var contentHits = 0;
+        terms.forEach(function (t) {
+          if (titleLower.indexOf(t) !== -1) titleHits++;
+          if (contentLower.indexOf(t) !== -1) contentHits++;
+        });
+        if (titleHits + contentHits < terms.length) return;
+        if (!terms.every(function (t) { return titleLower.indexOf(t) !== -1 || contentLower.indexOf(t) !== -1; })) return;
+        var score = titleHits * 10 + contentHits;
+        matches.push({ sectionId: section.id, sectionTitle: section.title, chapter: ch, score: score });
+      });
+    });
+    matches.sort(function (a, b) { return b.score - a.score; });
+    matches = matches.slice(0, 20);
+    if (!matches.length) {
+      var scopeLabel = '';
+      if (state.activeDomainFilter) {
+        for (var i = 0; i < DOMAINS.length; i++) {
+          if (DOMAINS[i].prefix === state.activeDomainFilter) { scopeLabel = ' in ' + DOMAINS[i].label; break; }
+        }
+      }
+      dom.searchResults.innerHTML = '<div class="search-no-results">No results found' + scopeLabel + '</div>';
+      dom.searchResults.classList.add('active');
+      syncSearchBlur(true);
+      return;
+    }
+    dom.searchResults.innerHTML = matches.map(function (m) {
+      var domain = getDomain(m.sectionId);
+      var domainTag = domain ? '<span style="font-size:11px;opacity:0.7;margin-left:4px;">' + domain.icon + ' ' + domain.label + '</span>' : '';
+      var preview = findMatchContext(m.chapter.content, terms, 140);
+      return '<div class="search-result-item" data-section="' + m.sectionId + '" data-chapter="' + m.chapter.id + '">' +
+        '<div class="search-result-title">' + highlightTerms(m.chapter.title, terms) + '</div>' +
+        '<div class="search-result-section">' + m.sectionTitle + domainTag + '</div>' +
+        '<div class="search-result-preview">' + highlightTerms(preview, terms) + '</div>' +
+      '</div>';
+    }).join('');
+    dom.searchResults.querySelectorAll('.search-result-item').forEach(function (item) {
+      item.addEventListener('click', function () {
+        var sid = item.dataset.section;
+        var domain = getDomain(sid);
+        if (domain) { state.activeDomainFilter = domain.prefix; updateSearchPlaceholder(); buildNavigation(); }
+        loadChapter(sid, item.dataset.chapter);
+        dom.searchResults.classList.remove('active');
+        syncSearchBlur(false);
+        dom.searchInput.value = '';
+        if (dom.searchInputMobile) dom.searchInputMobile.value = '';
+        closeSidebar();
+      });
+    });
+    dom.searchResults.classList.add('active');
+    syncSearchBlur(true);
+  }
+
+  function observeContent() {
+    var observer = new IntersectionObserver(function (entries) {
+      entries.forEach(function (e) { if (e.isIntersecting) { e.target.classList.add('revealed'); observer.unobserve(e.target); } });
+    }, { threshold: 0.08, rootMargin: '0px 0px -40px 0px' });
+    dom.contentArea.querySelectorAll('.md-content h2, .md-content h3, .md-content h4, .md-content pre, .md-content blockquote, .md-content table, .sub-section')
+      .forEach(function (el) { el.classList.add('reveal-on-scroll'); observer.observe(el); });
+  }
+
+  function updateProgress() {
+    var top = window.scrollY;
+    var max = document.documentElement.scrollHeight - window.innerHeight;
+    dom.progressBar.style.width = (max > 0 ? (top / max) * 100 : 0) + '%';
+    dom.backToTop.classList.toggle('visible', top > 300);
+    document.querySelector('.header').classList.toggle('scrolled', top > 10);
+  }
+
+  function handleHash() {
+    var hash = window.location.hash.slice(1);
+    if (!hash) return false;
+    var parts = hash.split('/');
+    if (parts.length < 2) return false;
+    var sid = parts[0], cid = parts.slice(1).join('/');
+    var sec = CONTENT.find(function (s) { return s.id === sid; });
+    if (sec && sec.chapters.find(function (c) { return c.id === cid; })) {
+      var domain = getDomain(sid);
+      if (domain) { state.activeDomainFilter = domain.prefix; updateSearchPlaceholder(); buildNavigation(); }
+      loadChapter(sid, cid);
+      return true;
+    }
+    return false;
+  }
+
+  function init() {
+    dom.contentArea       = document.getElementById('content-area');
+    dom.sidebarNav        = document.getElementById('sidebar-nav');
+    dom.searchInput       = document.getElementById('search-input');
+    dom.searchInputMobile = document.getElementById('search-input-mobile');
+    dom.searchResults     = document.getElementById('search-results');
+    dom.progressBar       = document.getElementById('progress-bar');
+    dom.backToTop         = document.getElementById('back-to-top');
+    dom.sidebar           = document.getElementById('sidebar');
+    dom.overlay           = document.getElementById('sidebar-overlay');
+    dom.menuToggle        = document.getElementById('menu-toggle');
+    dom.themeToggle       = document.getElementById('theme-toggle');
+    dom.chapterToc        = document.getElementById('chapter-toc');
+    dom.chapterTocNav     = document.getElementById('chapter-toc-nav');
+    dom.sidebarToggle     = document.getElementById('sidebar-toggle');
+    dom.guideMain         = document.querySelector('.guide-main');
+
+    configureMarked();
+    initTheme();
+    buildNavigation();
+
+    if (!handleHash()) showWelcome();
+
+    dom.themeToggle.addEventListener('click', toggleTheme);
+    dom.themeToggle.addEventListener('keydown', function (e) { if (e.key === 'Enter') toggleTheme(); });
+    dom.menuToggle.addEventListener('click', function () { dom.sidebar.classList.contains('open') ? closeSidebar() : openSidebar(); });
+    dom.overlay.addEventListener('click', closeSidebar);
+    dom.sidebarToggle.addEventListener('click', function () {
+      dom.sidebar.classList.toggle('hidden');
+      dom.guideMain.classList.toggle('full-width');
+    });
+
+    document.getElementById('logo-link').addEventListener('click', function (e) { e.preventDefault(); showWelcome(); });
+    dom.backToTop.addEventListener('click', function () { window.scrollTo({ top: 0, behavior: 'smooth' }); });
+    window.addEventListener('scroll', updateProgress, { passive: true });
+    window.addEventListener('popstate', function () { if (!handleHash()) showWelcome(); });
+
+    function onSearch(e) {
+      clearTimeout(searchTimer);
+      var v = e.target.value;
+      searchTimer = setTimeout(function () { handleSearch(v); }, 200);
+    }
+    dom.searchInput.addEventListener('input', onSearch);
+    if (dom.searchInputMobile) dom.searchInputMobile.addEventListener('input', onSearch);
+
+    document.addEventListener('click', function (e) {
+      if (!e.target.closest('.search-wrapper')) { dom.searchResults.classList.remove('active'); syncSearchBlur(false); }
+    });
+    document.addEventListener('keydown', function (e) {
+      if (e.key === '/' && !['INPUT', 'TEXTAREA'].includes(document.activeElement.tagName)) { e.preventDefault(); dom.searchInput.focus(); }
+      if (e.key === 'Escape') { dom.searchResults.classList.remove('active'); syncSearchBlur(false); dom.searchInput.blur(); closeSidebar(); }
+    });
+  }
+
+  document.addEventListener('DOMContentLoaded', init);
+})();
+    </script>
+</body>
+</html>
